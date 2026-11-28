@@ -146,7 +146,7 @@ function updateRibbon(): void {
 // ---------- pieces ----------
 function makePieceEl(t: string, c: 'w' | 'b'): HTMLElement {
   const el = document.createElement('div');
-  el.className = 'piece ' + c;
+  el.className = 'piece ' + c + ' p-' + t;
   const g = document.createElement('span');
   g.textContent = GLYPH[t] + '︎'; // force text (not emoji) presentation
   el.appendChild(g);
@@ -206,6 +206,8 @@ function animateMove(mv: Move, ch: Chess, instant = false): void {
   if (mv.promotion) {
     mover.t = mv.promotion;
     setTimeout(() => {
+      mover.el.classList.remove('p-p');
+      mover.el.classList.add('p-' + mv.promotion!);
       const s = mover.el.querySelector('span');
       if (s) s.textContent = GLYPH[mv.promotion!] + '︎';
     }, 200);

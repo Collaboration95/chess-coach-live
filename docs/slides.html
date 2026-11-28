@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Chess Coach Live: talk to a chess coach. Stockfish checks your idea, the board plays it out, the coach explains.">
+<title>Chess Coach Live: slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2350;--cream:#fff8ec;--orange:#ff8a3d;--lav:#a6a8e8;--mint:#7fd8a6;--display:'Titan One',sans-serif;--body:Fredoka,system-ui,sans-serif}
+*{box-sizing:border-box}html{width:100%;height:100%;overflow:hidden}body{width:100%;height:100%;margin:0;background:var(--ink);color:var(--ink);font-family:var(--body);overflow:hidden}button,a{-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;width:1920px;height:1080px;left:50%;top:50%;transform-origin:0 0;overflow:hidden;background:var(--cream)}
+.slide{position:absolute;inset:0;padding:84px 100px 90px;background:var(--cream);visibility:hidden;opacity:0;transition:opacity .24s}
+.slide.active{visibility:visible;opacity:1}.slide.lav{background:#e7e2fa}.slide.dark{background:var(--ink);color:var(--cream)}.slide.mint{background:#d9f3e4}
+.eyebrow{font-size:25px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 26px;color:#72648a}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--display);font-weight:400}
+h2{font-size:88px;line-height:1.1;letter-spacing:-2px;max-width:1650px}p{font-size:36px;line-height:1.4}
+.lead{margin-top:24px;font-size:40px;max-width:1280px}.dark .eyebrow{color:var(--mint)}.dark h2{color:#ffd99a}
+.foot{position:absolute;left:100px;bottom:48px;font-size:23px;font-weight:500;opacity:.7}
+.number{position:absolute;right:100px;bottom:48px;font:26px var(--display);opacity:.45}
+.stroke{-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 14px 0 var(--ink)}
+.shot{border:8px solid var(--ink);border-radius:26px;box-shadow:0 14px 0 rgba(43,35,80,.16);object-fit:cover}
+/* cover */
+.cover{padding:0;isolation:isolate}
+.cover-shot{position:absolute;right:-250px;top:140px;width:1250px;transform:rotate(5deg);opacity:.95}
+.cover::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--cream) 38%,rgba(255,248,236,.9) 48%,rgba(255,248,236,0) 70%)}
+.cover-copy{position:absolute;left:100px;top:110px;z-index:2}
+.cover h1{font-size:176px;line-height:.98;color:var(--orange);letter-spacing:-8px;margin-top:30px}
+.cover .tagline{font-size:62px;line-height:1.15;font-weight:600;margin-top:46px}
+.cover .sub{font-size:30px;margin-top:32px;max-width:700px}
+/* problem */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:70px}
+.card{border:6px solid var(--ink);border-radius:30px;padding:46px 50px;background:#fff;box-shadow:0 12px 0 rgba(43,35,80,.16)}
+.card h3{font-size:56px;margin-bottom:26px}.card p{font-size:36px}
+.card.bad h3{color:#c9492f}.card.good h3{color:#2b8f5c}
+.num{display:inline-block;font:64px var(--display);background:var(--ink);color:#ffd99a;padding:18px 32px;border-radius:20px;margin-bottom:26px;letter-spacing:0}
+.chat{margin-top:12px;font-size:32px;font-weight:500;background:#e9e7ff;border-radius:24px;padding:20px 28px;max-width:560px}
+.chat.coach{background:#d9f3e4;margin-top:16px}
+/* moment */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:56px}
+.step{border:6px solid var(--ink);border-radius:26px;background:#fff;padding:36px 34px 40px;position:relative;min-height:380px}
+.step b{display:block;font:56px var(--display);color:var(--orange);margin-bottom:8px}
+.step p{font-size:35px;line-height:1.3}
+.moment-note{position:absolute;left:100px;right:100px;bottom:130px;font-size:42px;border-top:3px solid #b9afd5;padding-top:28px}
+.moment-note b{color:#a74917}
+/* split with screenshot */
+.split{display:grid;grid-template-columns:1fr 1050px;gap:60px;margin-top:40px;align-items:center}
+.split h3{font-size:70px;color:var(--orange);margin-bottom:22px}
+.split p{font-size:34px;margin-bottom:26px}.split .small{font-size:28px;opacity:.82}
+.split img{width:1050px;height:656px}
+.dark .split h3{color:#ffd99a}
+/* architecture */
+.arch{display:grid;grid-template-columns:660px 1fr 660px;grid-template-rows:330px 250px;gap:40px 0;margin-top:30px;align-items:stretch}
+.box{border:6px solid var(--ink);border-radius:30px;background:#fff;padding:26px 34px;box-shadow:0 12px 0 rgba(43,35,80,.16)}
+.box h3{font-size:44px;margin-bottom:14px}.box ul{margin:0;padding:0;list-style:none;font-size:31px;line-height:1.5}
+.box li::before{content:'';display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--mint);border:3px solid var(--ink);margin-right:14px;vertical-align:middle}
+.box p{font-size:31px;line-height:1.35}
+.b-browser{background:#e7e2fa}.b-openai{background:#ffe0bb}.b-server{background:#fff}.b-ext{background:#fff}
+.link{align-self:center;text-align:center;font-weight:600;font-size:29px;padding:0 24px}
+.link i{display:block;height:8px;border-radius:4px;background:var(--ink);position:relative;margin:14px 14px 0}
+.link i::before,.link i::after{content:'';position:absolute;top:-10px;border:14px solid transparent}
+.link i::before{left:-14px;border-right:24px solid var(--ink);border-left:0}
+.link i::after{right:-14px;border-left:24px solid var(--ink);border-right:0}
+.link.one i::before{display:none}
+/* numbers */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:56px}
+.rule{font-size:38px;line-height:1.3;padding-left:30px;border-left:10px solid var(--orange)}
+.rule small{display:block;font-size:27px;opacity:.78;margin-top:10px;font-weight:400}
+.big{display:flex;gap:40px;margin-top:60px}
+.big div{flex:1;border:6px solid var(--cream);border-radius:28px;padding:30px 36px}
+.big strong{display:block;font:96px var(--display);color:var(--mint);letter-spacing:-2px;line-height:1.05}
+.big span{font-size:30px;opacity:.9}
+/* final */
+.final h2{font-size:118px;line-height:1.08;max-width:1560px;margin-top:20px}.final h2 span{color:var(--orange);white-space:nowrap}
+.final p{font-size:42px;margin-top:40px;max-width:900px}
+.play-link{display:inline-block;color:var(--ink);background:var(--orange);font:34px var(--display);text-decoration:none;border:5px solid var(--ink);border-radius:24px;padding:23px 34px;margin-top:44px;box-shadow:0 9px 0 var(--ink)}
+.final .url{font-size:24px;margin-top:24px}
+.final .shot{position:absolute;right:90px;bottom:110px;width:780px;transform:rotate(3deg)}
+/* nav */
+.nav{position:fixed;z-index:100;bottom:15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#fff8ecf2;color:var(--ink);border:2px solid var(--ink);border-radius:18px;padding:5px 8px;box-shadow:0 4px 0 #0003}
+.nav button,.nav a{display:flex;align-items:center;justify-content:center;min-width:44px;height:40px;background:none;border:0;border-radius:11px;color:var(--ink);font:600 17px var(--body);text-decoration:none;cursor:pointer}
+.nav button:hover,.nav a:hover{background:#e7e2fa}.nav button:disabled{opacity:.25;cursor:default}
+.nav #counter{font-size:14px;white-space:nowrap;min-width:42px;text-align:center}
+.nav button:focus-visible,.nav a:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+.capture .nav{display:none}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+@media print{@page{size:16in 9in;margin:0}body{overflow:visible;background:white}#stage{position:static;transform:none!important;width:1920px;height:auto}.slide{position:relative;visibility:visible!important;opacity:1!important;display:block;height:1080px;break-after:page}.nav{display:none}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Chess Coach Live presentation">
+
+<section class="slide cover" aria-label="Chess Coach Live">
+  <img class="cover-shot shot" src="images/hero.png" alt="Chess Coach Live: the board with arrows and the coach panel">
+  <div class="cover-copy"><p class="eyebrow">AI Voice Hackathon · OpenAI track</p><h1 class="stroke">CHESS<br>COACH<br>LIVE</h1><p class="tagline">Think out loud.<br>The board answers.</p><p class="sub">A chess coach you talk to. It checks your idea with Stockfish and plays it out in front of you.</p></div>
+  <div class="foot" style="z-index:2">Singapore · 28 Nov 2026</div><span class="number" style="z-index:2">01</span>
+</section>
+
+<section class="slide lav" aria-label="The problem">
+  <p class="eyebrow">The problem</p><h2>Learning chess alone is quiet</h2>
+  <div class="two">
+    <div class="card bad"><h3>Engines give numbers</h3><span class="num">+0.3</span><p>Great. Why? Which idea? What should you look for next time? The number doesn't say.</p></div>
+    <div class="card good"><h3>Coaches give reasons</h3><div class="chat">what if I play knight to c3?</div><div class="chat coach">It develops a piece and eyes d5. Watch what happens on the board.</div><p style="margin-top:24px;font-size:32px">But a coach is not there at 2 a.m.</p></div>
+  </div>
+  <div class="foot">What if you could just ask, out loud, and watch it get answered?</div><span class="number">02</span>
+</section>
+
+<section class="slide" aria-label="The moment">
+  <p class="eyebrow">The moment</p><h2>Ask. Check. Watch. Interrupt.</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><p>You ask out loud: “what if I play knight c4?”</p></div>
+    <div class="step"><b>2</b><p>Stockfish, in your browser, analyses it in about 0.7 s.</p></div>
+    <div class="step"><b>3</b><p>The coach plays the line on the board, with arrows and marked squares, while it explains.</p></div>
+    <div class="step"><b>4</b><p>You cut in mid-sentence. It stops, re-checks and pivots.</p></div>
+  </div>
+  <p class="moment-note">No menus. No typing needed. <b>You talk, the board moves.</b></p>
+  <div class="foot">Typing works too: a text box with suggestion chips starts a session without the mic.</div><span class="number">03</span>
+</section>
+
+<section class="slide dark" aria-label="Famous games">
+  <p class="eyebrow">Real games</p><h2>Study the games people are playing</h2>
+  <div class="split"><div>
+    <h3>Load a game. Step through it.</h3>
+    <p>Say “show me game 3 of the World Championship”. The coach pulls it from Lichess broadcasts and every move is validated.</p>
+    <p class="small">Built-in classics too: the Opera Game, the Immortal Game, Deep Blue vs Kasparov 1997 game 6.<br><br>Study mode teaches the basics first, then goes deeper.</p>
+  </div><img class="shot" src="images/study.png" alt="The Opera Game loaded in study mode with arrows on the board"></div>
+  <div class="foot">“What's happening in chess right now?” uses OpenAI web search.</div><span class="number">04</span>
+</section>
+
+<section class="slide mint" aria-label="How it works">
+  <p class="eyebrow">How it works</p><h2>The browser does the work</h2>
+  <div class="arch">
+    <div class="box b-browser"><h3>Your browser</h3><ul><li>Mic and speaker</li><li>Board (chess.js)</li><li>Stockfish 19 lite, in a Web Worker</li><li>Tool calls run here</li></ul></div>
+    <div class="link">WebRTC audio<i></i></div>
+    <div class="box b-openai"><h3>OpenAI Realtime</h3><ul><li>gpt-realtime-2.1</li><li>All voice in and out</li></ul></div>
+    <div class="box b-server"><h3>Tiny Express server</h3><p>Mints the ephemeral token and proxies lookups. The API key never reaches the browser.</p></div>
+    <div class="link one">token · search · games<i></i></div>
+    <div class="box b-ext"><h3>Outside</h3><ul><li>OpenAI Responses API, web search</li><li>Lichess broadcasts and games</li></ul></div>
+  </div>
+  <div class="foot">The voice model calls browser-side tools: analyze_position, show_line, annotate_board, make_move, load_famous_game, go_to_move and more.</div><span class="number">05</span>
+</section>
+
+<section class="slide dark" aria-label="Honesty and speed">
+  <p class="eyebrow">Honesty and speed</p><h2>It only says what it can back up</h2>
+  <div class="rules">
+    <div class="rule">Evals come from Stockfish.<small>The coach never invents a number.</small></div>
+    <div class="rule">“I played it” means the board confirmed it.<small>Moves are checked by chess.js first.</small></div>
+    <div class="rule">Real-world facts come from research tools.<small>Web search and Lichess, not memory.</small></div>
+    <div class="rule">Latency is on screen, live.<small>OpenAI Realtime, shown next to the coach.</small></div>
+  </div>
+  <div class="big"><div><strong>~0.7 s</strong><span>Stockfish analysis, in the browser</span></div><div><strong>live</strong><span>round-trip latency pill, always visible</span></div><div><strong>0</strong><span>API keys in the browser</span></div></div>
+  <span class="number">06</span>
+</section>
+
+<section class="slide final lav" aria-label="Try it">
+  <p class="eyebrow">Chess Coach Live</p><h2>Say your move.<br><span>Watch it play.</span></h2><p>Mute with M. Pause with Space. Say “switch to black and white” and the whole board changes.</p>
+  <a class="play-link" href="https://macbook-pro-7.tailca286e.ts.net:10000" target="_blank" rel="noopener">Try it ↗</a>
+  <p class="url">macbook-pro-7.tailca286e.ts.net:10000 · github.com/Collaboration95/chess-coach-live</p>
+  <img class="shot" src="images/mono.png" alt="The same board in black and white">
+  <div class="foot">Built at the AI Voice Hackathon, Singapore. UI style inspired by Prompt Fu.</div><span class="number">07</span>
+</section>
+
+</main>
+<nav class="nav" aria-label="Slide navigation"><button id="prev" aria-label="Previous slide">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Next slide">→</button><button id="full" aria-label="Toggle fullscreen">⛶</button></nav>
+<script>
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')];let current=0;
+function fit(){const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,s=Math.min(w/1920,h/1080);stage.style.left=`${w/2}px`;stage.style.top=`${h/2}px`;stage.style.transform=`scale(${s}) translate(-50%,-50%)`;}
+function showSlide(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>{s.classList.toggle('active',n===current);s.setAttribute('aria-hidden',String(n!==current));s.inert=n!==current;});document.getElementById('counter').textContent=`${current+1} / ${slides.length}`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1;history.replaceState(null,'',`#${current+1}`);}
+window.showSlide=showSlide;addEventListener('resize',fit);addEventListener('hashchange',()=>showSlide((parseInt(location.hash.slice(1),10)||1)-1));
+document.getElementById('prev').onclick=()=>showSlide(current-1);document.getElementById('next').onclick=()=>showSlide(current+1);
+async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}}
+document.getElementById('full').onclick=fullscreen;
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();showSlide(current+1);}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();showSlide(current-1);}if(e.key==='Home')showSlide(0);if(e.key==='End')showSlide(slides.length-1);if(e.key.toLowerCase()==='f')fullscreen();});
+let sx;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});addEventListener('touchend',e=>{if(sx===undefined)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)showSlide(current+(dx<0?1:-1));sx=undefined;},{passive:true});
+if(new URLSearchParams(location.search).has('capture'))document.body.classList.add('capture');fit();showSlide((parseInt(location.hash.slice(1),10)||1)-1);
+</script>
+</body>
+</html>

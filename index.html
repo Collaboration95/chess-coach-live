@@ -32,10 +32,6 @@
 
   <aside id="panel">
     <div class="card" id="coach" data-status="idle">
-      <div class="hdr-actions">
-        <button id="mute" class="pause-btn mute-btn" type="button" hidden aria-pressed="false" title="Mute / unmute your mic (M)">&#127897;&#65039; Mic</button>
-        <button id="pause" class="pause-btn" type="button" hidden aria-pressed="false" title="Pause / resume (Space)">&#9208; Pause</button>
-      </div>
       <div class="avatar">
         <div class="ring"></div>
         <svg id="owl" viewBox="0 0 100 100" aria-label="Coach owl">
@@ -51,8 +47,12 @@
         </svg>
       </div>
       <div class="coach-info">
-        <div class="name-row"><h2>Coach</h2><span id="status-text">Idle</span></div>
+        <div class="name-row"><h2>Coach</h2><span id="status-pill"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="status-text">Idle</span></span></div>
         <div class="chips"><span class="pill gpt">OpenAI Realtime</span><span class="pill" id="latency">&mdash; ms</span></div>
+      </div>
+      <div class="hdr-actions">
+        <button id="mute" class="pause-btn mute-btn" type="button" hidden aria-pressed="false" title="Mute / unmute your mic (M)">&#127897;&#65039; Mic</button>
+        <button id="pause" class="pause-btn" type="button" hidden aria-pressed="false" title="Pause / resume (Space)">&#9208; Pause</button>
       </div>
     </div>
 

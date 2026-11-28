@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k \"node --env-file=../../.env server.js\" \"vite --port 5103 --strictPort\"",
+    "dev": "concurrently -k \"node --env-file-if-exists=../../.env --env-file-if-exists=.env server.js\" \"vite --port 5103 --strictPort\"",
     "build": "vite build",
-    "server": "node --env-file=../../.env server.js"
+    "server": "node --env-file-if-exists=../../.env --env-file-if-exists=.env server.js"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

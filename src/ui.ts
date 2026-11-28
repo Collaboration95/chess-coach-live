@@ -43,7 +43,7 @@ function buildMeadow(): void {
     s += `<path d="M${x - k},${y} q${k * 0.4},${-k * 1.6} ${k * 0.6},${-k * 2} q${k * 0.1},${k * 1.2} ${k * 0.4},${k * 2} M${x},${y} q${-k * 0.1},${-k * 2} ${k * 0.3},${-k * 2.6} q0,${k * 1.6} ${k * 0.5},${k * 2.6} M${x + k * 0.6},${y} q${k * 0.7},${-k * 1.2} ${k * 1.2},${-k * 1.7} q${-k * 0.3},${k * 1.1} ${-k * 0.2},${k * 1.7}" fill="#5a9f6e" opacity=".55"/>`;
   }
   // flowers scattered in the grass
-  for (let i = 0; i < 70; i++) s += flowerSvg(r() * w, r() * h, 2.6 + r() * 2.2, PETAL[Math.floor(r() * PETAL.length)]);
+  for (let i = 0; i < 32; i++) s += flowerSvg(r() * w, r() * h, 2.6 + r() * 2.2, PETAL[Math.floor(r() * PETAL.length)]);
   // bush ring: two rows of overlapping blobs around the edge
   const row = (d: number, rad: number, step: number, light: number) => {
     const spots: [number, number][] = [];
@@ -52,7 +52,7 @@ function buildMeadow(): void {
     for (const [x, y] of spots) {
       const rr = rad * (0.85 + r() * 0.35);
       const c = BUSH[Math.floor(r() * BUSH.length)];
-      s += `<circle cx="${x.toFixed(0)}" cy="${(y + 3).toFixed(0)}" r="${rr.toFixed(0)}" fill="#2c6b44" opacity=".6"/>`;
+      s += `<circle cx="${x.toFixed(0)}" cy="${(y + 3).toFixed(0)}" r="${rr.toFixed(0)}" fill="#2c6b44" opacity=".32"/>`;
       s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${rr.toFixed(0)}" fill="${c}"/>`;
       s += `<circle cx="${(x - rr * 0.25).toFixed(0)}" cy="${(y - rr * 0.3).toFixed(0)}" r="${(rr * 0.5).toFixed(0)}" fill="#8fdba0" opacity="${light}"/>`;
       if (r() < 0.22) s += flowerSvg(x + (r() - 0.5) * rr, y + (r() - 0.5) * rr, 2.6 + r() * 1.6, PETAL[Math.floor(r() * PETAL.length)]);
@@ -300,7 +300,7 @@ export function upsertBubble(id: string, role: 'user' | 'coach', text: string, f
 }
 
 // ---------- "on the board" references ----------
-const KIND_ICON: Record<string, string> = { engine: '⚡', game: '📖', web: '🌐' };
+const KIND_ICON: Record<string, string> = { engine: 'ENGINE', game: 'GAME', web: 'WEB' };
 
 export function showReference(ref: {
   title: string;
@@ -316,7 +316,7 @@ export function showReference(ref: {
   const t = document.createElement('div');
   t.className = 'ref-title';
   const ic = document.createElement('span');
-  ic.className = 'ref-ico';
+  ic.className = 'ref-kind';
   ic.textContent = KIND_ICON[kind];
   t.append(ic, document.createTextNode(ref.title));
   card.appendChild(t);
