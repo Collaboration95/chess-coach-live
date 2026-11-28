@@ -3,177 +3,332 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Chess Coach Live: talk to a chess coach. Stockfish checks your idea, the board plays it out, the coach explains.">
+<meta name="description" content="Chess Coach Live: a chess coach you talk to.">
 <title>Chess Coach Live: slides</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Titan+One&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2b2350;--cream:#fff8ec;--orange:#ff8a3d;--lav:#a6a8e8;--mint:#7fd8a6;--display:'Titan One',sans-serif;--body:Fredoka,system-ui,sans-serif}
-*{box-sizing:border-box}html{width:100%;height:100%;overflow:hidden}body{width:100%;height:100%;margin:0;background:var(--ink);color:var(--ink);font-family:var(--body);overflow:hidden}button,a{-webkit-tap-highlight-color:transparent}
-#stage{position:fixed;width:1920px;height:1080px;left:50%;top:50%;transform-origin:0 0;overflow:hidden;background:var(--cream)}
-.slide{position:absolute;inset:0;padding:84px 100px 90px;background:var(--cream);visibility:hidden;opacity:0;transition:opacity .24s}
-.slide.active{visibility:visible;opacity:1}.slide.lav{background:#e7e2fa}.slide.dark{background:var(--ink);color:var(--cream)}.slide.mint{background:#d9f3e4}
-.eyebrow{font-size:25px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 26px;color:#72648a}
-h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--display);font-weight:400}
-h2{font-size:88px;line-height:1.1;letter-spacing:-2px;max-width:1650px}p{font-size:36px;line-height:1.4}
-.lead{margin-top:24px;font-size:40px;max-width:1280px}.dark .eyebrow{color:var(--mint)}.dark h2{color:#ffd99a}
-.foot{position:absolute;left:100px;bottom:48px;font-size:23px;font-weight:500;opacity:.7}
-.number{position:absolute;right:100px;bottom:48px;font:26px var(--display);opacity:.45}
-.stroke{-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 14px 0 var(--ink)}
-.shot{border:8px solid var(--ink);border-radius:26px;box-shadow:0 14px 0 rgba(43,35,80,.16);object-fit:cover}
-/* cover */
-.cover{padding:0;isolation:isolate}
-.cover-shot{position:absolute;right:-250px;top:140px;width:1250px;transform:rotate(5deg);opacity:.95}
-.cover::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--cream) 38%,rgba(255,248,236,.9) 48%,rgba(255,248,236,0) 70%)}
-.cover-copy{position:absolute;left:100px;top:110px;z-index:2}
-.cover h1{font-size:176px;line-height:.98;color:var(--orange);letter-spacing:-8px;margin-top:30px}
-.cover .tagline{font-size:62px;line-height:1.15;font-weight:600;margin-top:46px}
-.cover .sub{font-size:30px;margin-top:32px;max-width:700px}
-/* problem */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:70px}
-.card{border:6px solid var(--ink);border-radius:30px;padding:46px 50px;background:#fff;box-shadow:0 12px 0 rgba(43,35,80,.16)}
-.card h3{font-size:56px;margin-bottom:26px}.card p{font-size:36px}
-.card.bad h3{color:#c9492f}.card.good h3{color:#2b8f5c}
-.num{display:inline-block;font:64px var(--display);background:var(--ink);color:#ffd99a;padding:18px 32px;border-radius:20px;margin-bottom:26px;letter-spacing:0}
-.chat{margin-top:12px;font-size:32px;font-weight:500;background:#e9e7ff;border-radius:24px;padding:20px 28px;max-width:560px}
-.chat.coach{background:#d9f3e4;margin-top:16px}
-/* moment */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:56px}
-.step{border:6px solid var(--ink);border-radius:26px;background:#fff;padding:36px 34px 40px;position:relative;min-height:380px}
-.step b{display:block;font:56px var(--display);color:var(--orange);margin-bottom:8px}
-.step p{font-size:35px;line-height:1.3}
-.moment-note{position:absolute;left:100px;right:100px;bottom:130px;font-size:42px;border-top:3px solid #b9afd5;padding-top:28px}
-.moment-note b{color:#a74917}
-/* split with screenshot */
-.split{display:grid;grid-template-columns:1fr 1050px;gap:60px;margin-top:40px;align-items:center}
-.split h3{font-size:70px;color:var(--orange);margin-bottom:22px}
-.split p{font-size:34px;margin-bottom:26px}.split .small{font-size:28px;opacity:.82}
-.split img{width:1050px;height:656px}
-.dark .split h3{color:#ffd99a}
-/* architecture */
-.arch{display:grid;grid-template-columns:660px 1fr 660px;grid-template-rows:330px 250px;gap:40px 0;margin-top:30px;align-items:stretch}
-.box{border:6px solid var(--ink);border-radius:30px;background:#fff;padding:26px 34px;box-shadow:0 12px 0 rgba(43,35,80,.16)}
-.box h3{font-size:44px;margin-bottom:14px}.box ul{margin:0;padding:0;list-style:none;font-size:31px;line-height:1.5}
-.box li::before{content:'';display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--mint);border:3px solid var(--ink);margin-right:14px;vertical-align:middle}
-.box p{font-size:31px;line-height:1.35}
-.b-browser{background:#e7e2fa}.b-openai{background:#ffe0bb}.b-server{background:#fff}.b-ext{background:#fff}
-.link{align-self:center;text-align:center;font-weight:600;font-size:29px;padding:0 24px}
-.link i{display:block;height:8px;border-radius:4px;background:var(--ink);position:relative;margin:14px 14px 0}
-.link i::before,.link i::after{content:'';position:absolute;top:-10px;border:14px solid transparent}
-.link i::before{left:-14px;border-right:24px solid var(--ink);border-left:0}
-.link i::after{right:-14px;border-left:24px solid var(--ink);border-right:0}
-.link.one i::before{display:none}
-/* numbers */
-.rules{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:56px}
-.rule{font-size:38px;line-height:1.3;padding-left:30px;border-left:10px solid var(--orange)}
-.rule small{display:block;font-size:27px;opacity:.78;margin-top:10px;font-weight:400}
-.big{display:flex;gap:40px;margin-top:60px}
-.big div{flex:1;border:6px solid var(--cream);border-radius:28px;padding:30px 36px}
-.big strong{display:block;font:96px var(--display);color:var(--mint);letter-spacing:-2px;line-height:1.05}
-.big span{font-size:30px;opacity:.9}
-/* final */
-.final h2{font-size:118px;line-height:1.08;max-width:1560px;margin-top:20px}.final h2 span{color:var(--orange);white-space:nowrap}
-.final p{font-size:42px;margin-top:40px;max-width:900px}
-.play-link{display:inline-block;color:var(--ink);background:var(--orange);font:34px var(--display);text-decoration:none;border:5px solid var(--ink);border-radius:24px;padding:23px 34px;margin-top:44px;box-shadow:0 9px 0 var(--ink)}
-.final .url{font-size:24px;margin-top:24px}
-.final .shot{position:absolute;right:90px;bottom:110px;width:780px;transform:rotate(3deg)}
+:root{
+  --ink:#2b2350;--cream:#fff8ec;--muted:#6b6488;--lav:#a6a8e8;--lav-lip:#6f71c9;--mint:#7fd8a6;--mint-lip:#4fb07e;
+  --orange:#ff8a3d;--orange-lip:#c4602a;--pink:#ff7aa8;--pink-lip:#d44f82;--pill:#eee7f7;--pill-lip:#cfc6e6;
+  --lip:rgba(43,35,80,.28);--chip-mv:#d8f5e5;--chip-mv-lip:#9fd7b7;--chip-sq:#fff3da;--chip-sq-lip:#e6cf9b;
+  --bub-coach:#e4f7ec;--bub-coach-bd:#c6ecd5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#6fb47b;font-family:Fredoka,system-ui,sans-serif;font-weight:500;color:var(--ink)}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,#a5d9a0 0%,#8fcb93 55%,#7bbd86 100%)}
+#meadow,#flowers{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+.sway{position:absolute;transform-origin:50% 100%;animation:sway 3.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.butterfly{position:absolute;left:0;top:0;opacity:.85;animation:fly 34s linear infinite;pointer-events:none;z-index:1}
+.butterfly .wings{transform-origin:15px 13px;animation:flap .28s ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+@keyframes fly{
+  0%{transform:translate(120px,960px) rotate(10deg)}12%{transform:translate(40px,600px) rotate(-10deg)}
+  25%{transform:translate(70px,150px) rotate(8deg)}40%{transform:translate(650px,30px) rotate(-6deg)}
+  55%{transform:translate(1270px,40px) rotate(8deg)}68%{transform:translate(1850px,380px) rotate(-12deg)}
+  80%{transform:translate(1850px,760px) rotate(10deg)}90%{transform:translate(1150px,1020px) rotate(-8deg)}
+  100%{transform:translate(120px,960px) rotate(10deg)}}
+
+.slide{position:absolute;inset:0;visibility:hidden;z-index:2}
+.slide.active{visibility:visible}
+
+/* app components, scaled up for the stage */
+.card{background:var(--cream);border-radius:44px;border:4px solid rgba(43,35,80,.13);box-shadow:0 12px 0 var(--lip),inset 0 3px 0 rgba(255,255,255,.35)}
+.pill{display:inline-block;font-weight:700;font-size:30px;line-height:1;padding:14px 26px;border-radius:99px;background:var(--pill);color:var(--ink);white-space:nowrap;box-shadow:0 5px 0 var(--pill-lip)}
+.pill.gpt{background:var(--orange);color:#fff;box-shadow:0 6px 0 var(--orange-lip)}
+.pill.mint{background:var(--mint);box-shadow:0 6px 0 var(--mint-lip)}
+.pill.lav{background:var(--lav);box-shadow:0 6px 0 var(--lav-lip)}
+.pill.pink{background:var(--pink);color:#fff;box-shadow:0 6px 0 var(--pink-lip)}
+.chip{display:inline-block;font:700 28px/1.35 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:2px 14px 2px 12px;margin:0;border-radius:12px;background:var(--cream);color:var(--ink);border:2px solid rgba(43,35,80,.15);white-space:nowrap}
+.chip i{font-style:normal;font-family:"Apple Symbols","Segoe UI Symbol","Noto Sans Symbols 2",sans-serif;margin-right:4px;font-size:1.1em}
+.chip.mv{background:var(--chip-mv);border-color:var(--chip-mv-lip)}
+.chip.sq{background:var(--chip-sq);border-color:var(--chip-sq-lip)}
+.ttl{font:400 88px/1.02 "Titan One",Fredoka,sans-serif;color:var(--orange);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 9px 0 var(--ink);margin:0;letter-spacing:.5px}
+.head{position:absolute;left:112px;top:118px}
+.dot::before{content:"";display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--orange);margin-right:16px;vertical-align:middle;position:relative;top:-3px}
+.dot.lav::before{background:var(--lav)}.dot.mint::before{background:var(--mint)}.dot.pink::before{background:var(--pink)}
+
+/* owl */
+.owl{position:relative;display:block}
+.owl svg{width:100%;height:100%;border-radius:50%;box-shadow:0 8px 0 var(--lip);display:block}
+.owl .ring{position:absolute;inset:-18px;border-radius:50%;border:8px solid #ddd6ee}
+.owl.speak .ring{border-color:var(--pink)}
+.owl.bob svg{animation:bob .55s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+
+/* 1 title */
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#s1 .card{width:1360px;padding:70px 60px 64px;text-align:center}
+#s1 .owl{width:230px;height:230px;margin:6px auto 40px}
+#s1 h1{font:400 128px/1 "Titan One",Fredoka,sans-serif;color:var(--orange);-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;text-shadow:0 12px 0 var(--ink);margin:0;white-space:nowrap}
+#s1 .tag{font-size:64px;font-weight:600;margin:48px 0 44px}
+#s1 .row{display:flex;justify-content:center;gap:24px}
+
+/* 2 idea */
+#s2 .left{position:absolute;left:112px;top:350px;width:790px}
+#s2 .eng{display:flex;align-items:center;gap:36px;padding:26px 44px;opacity:.88;margin-bottom:44px}
+#s2 .eng .k{font-size:34px;font-weight:700;color:var(--muted);width:150px}
+#s2 .eng .n{font:400 92px/1 "Titan One",Fredoka,sans-serif;color:#9a94b8}
+#s2 .coach{display:flex;align-items:center;gap:56px;padding:44px 50px 50px}
+#s2 .coach .owl{width:170px;height:170px;flex:none;margin-left:18px}
+#s2 .steps{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#s2 .steps .arrow{font-size:34px;font-weight:700;color:var(--muted);margin-left:30px;line-height:1}
+#s2 .shot{position:absolute;left:960px;top:285px;width:848px;padding:16px;border-radius:44px;background:linear-gradient(#e0ad6c,#c58c50);border:0;box-shadow:0 14px 0 var(--lip),inset 0 4px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(120,70,20,.25)}
+#s2 .shot img{display:block;width:100%;border-radius:26px;border:4px solid #8f6431}
+
+/* 3 architecture */
+.box{position:absolute;padding:34px 40px}
+.box h3{margin:0;font:700 50px/1 Fredoka,sans-serif}
+.box .sub{font-size:30px;color:var(--muted);font-weight:500;margin-top:8px}
+#s3 .browser{left:112px;top:240px;width:700px;height:380px;background:#eceaff}
+#s3 .openai{left:1108px;top:240px;width:700px;height:380px;background:#fff1de}
+#s3 .item{display:block;background:var(--cream);border:3px solid rgba(43,35,80,.14);border-radius:22px;box-shadow:0 5px 0 rgba(43,35,80,.14);padding:12px 24px;font-size:32px;font-weight:600;margin-top:16px;width:max-content;max-width:100%}
+#s3 .browser .item:first-of-type{margin-top:26px}
+#s3 .tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+#s3 .tools .chip{font-size:27px}
+#s3 .gap-t{position:absolute;left:812px;width:296px;text-align:center}
+#s3 .gap-t b{display:block;font-size:42px;font-weight:700}
+#s3 .gap-t span{font-size:28px;color:var(--ink);font-weight:500}
+#s3 .low{top:704px;height:224px;padding:28px 34px}
+#s3 .low h3{font-size:42px}
+#s3 .tcard{position:absolute;left:1030px;width:778px;height:64px;padding:0 30px;display:flex;align-items:center;gap:20px;font-size:31px;font-weight:700;border-radius:24px}
+#s3 .tcard small{font-size:27px;font-weight:500;color:var(--muted)}
+#s3 svg.arrows{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+
+/* 4 features */
+.grid{position:absolute;left:112px;top:262px;width:1696px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.fc{height:322px;padding:34px 38px;display:flex;flex-direction:column}
+.fc h4{margin:0;font:700 41px/1.05 Fredoka,sans-serif;white-space:nowrap}
+.fc h4.dot::before{width:16px;height:16px;margin-right:12px}
+.fc p{margin:10px 0 0;font-size:29px;line-height:1.25;color:var(--muted);font-weight:500}
+.fc .vis{margin-top:auto;display:flex;align-items:center;gap:14px;flex-wrap:nowrap;height:68px}
+.bubble{font-size:29px;font-weight:600;padding:12px 24px;border-radius:26px;white-space:nowrap}
+.bubble.user{background:var(--lav);border-bottom-right-radius:8px}
+.lbl{background:#e8fff1;color:#1f7a48;border:3px solid #4fb07e;font-weight:700;font-size:25px;padding:3px 16px;border-radius:99px}
+.sw{width:56px;height:56px;border-radius:50%;border:4px solid var(--ink);box-shadow:0 5px 0 var(--lip)}
+
+/* 5 closing */
+#s5 .card{width:1360px;padding:56px 60px 58px;text-align:center}
+#s5 .owl{width:150px;height:150px;margin:0 auto 34px}
+#s5 h2{font:400 124px/1 "Titan One",Fredoka,sans-serif;color:var(--orange);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 10px 0 var(--ink);margin:0 0 46px;white-space:nowrap}
+#s5 .links{display:flex;flex-direction:column;gap:22px;align-items:center}
+#s5 a.link{display:flex;align-items:center;gap:26px;color:var(--ink);text-decoration:none;background:#fff;border-radius:30px;border:4px solid rgba(43,35,80,.13);box-shadow:0 8px 0 var(--lip);padding:18px 36px 18px 20px;font-size:42px;font-weight:700}
+#s5 a.link .pill{font-size:28px;min-width:150px;text-align:center}
+#s5 .built{word-spacing:.12em;font-size:38px;font-weight:600;color:var(--muted);margin-top:46px}
+
 /* nav */
-.nav{position:fixed;z-index:100;bottom:15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#fff8ecf2;color:var(--ink);border:2px solid var(--ink);border-radius:18px;padding:5px 8px;box-shadow:0 4px 0 #0003}
-.nav button,.nav a{display:flex;align-items:center;justify-content:center;min-width:44px;height:40px;background:none;border:0;border-radius:11px;color:var(--ink);font:600 17px var(--body);text-decoration:none;cursor:pointer}
-.nav button:hover,.nav a:hover{background:#e7e2fa}.nav button:disabled{opacity:.25;cursor:default}
-.nav #counter{font-size:14px;white-space:nowrap;min-width:42px;text-align:center}
-.nav button:focus-visible,.nav a:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
-.capture .nav{display:none}
-@media(prefers-reduced-motion:reduce){.slide{transition:none}}
-@media print{@page{size:16in 9in;margin:0}body{overflow:visible;background:white}#stage{position:static;transform:none!important;width:1920px;height:auto}.slide{position:relative;visibility:visible!important;opacity:1!important;display:block;height:1080px;break-after:page}.nav{display:none}}
+#nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;z-index:10;background:rgba(255,248,236,.92);border-radius:99px;padding:5px 8px;box-shadow:0 3px 0 rgba(43,35,80,.28);opacity:0;transition:opacity .25s;font-size:14px;font-weight:700}
+body.show #nav,#nav:hover{opacity:1}
+#nav button{font:700 16px Fredoka,sans-serif;border:0;background:var(--orange);color:#fff;border-radius:99px;width:30px;height:26px;cursor:pointer;box-shadow:0 2px 0 var(--orange-lip)}
+#nav span{min-width:44px;text-align:center}
+body.shot #nav{display:none}
+body.shot .sway,body.shot .butterfly{animation:none}
+body.shot .butterfly{display:none}
 </style>
 </head>
 <body>
-<main id="stage" aria-label="Chess Coach Live presentation">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="owl" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="50" fill="#e9e7ff"/>
+    <path d="M22 30 L30 12 L42 24 Z M78 30 L70 12 L58 24 Z" fill="#8c8ee0"/>
+    <ellipse cx="50" cy="56" rx="31" ry="33" fill="#a6a8e8"/>
+    <ellipse cx="50" cy="68" rx="19" ry="20" fill="#fff8ec"/>
+    <path d="M40 66 q3 4 6 0 M54 66 q3 4 6 0 M44 76 q3 4 6 0 M50 76 q3 4 6 0" stroke="#d9d2ee" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <g><circle cx="37" cy="45" r="13" fill="#fff"/><circle cx="37" cy="45" r="13" fill="none" stroke="#2b2350" stroke-width="3"/><circle cx="39" cy="46" r="6" fill="#2b2350"/><circle cx="41" cy="43.5" r="2" fill="#fff"/></g>
+    <g><circle cx="63" cy="45" r="13" fill="#fff"/><circle cx="63" cy="45" r="13" fill="none" stroke="#2b2350" stroke-width="3"/><circle cx="61" cy="46" r="6" fill="#2b2350"/><circle cx="63" cy="43.5" r="2" fill="#fff"/></g>
+    <circle cx="24" cy="58" r="5" fill="#ff7aa8" opacity=".55"/><circle cx="76" cy="58" r="5" fill="#ff7aa8" opacity=".55"/>
+    <path d="M43 55 L57 55 L50 67 Z" fill="#ff8a3d" stroke="#c4602a" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+</svg>
 
-<section class="slide cover" aria-label="Chess Coach Live">
-  <img class="cover-shot shot" src="images/hero.png" alt="Chess Coach Live: the board with arrows and the coach panel">
-  <div class="cover-copy"><p class="eyebrow">AI Voice Hackathon · OpenAI track</p><h1 class="stroke">CHESS<br>COACH<br>LIVE</h1><p class="tagline">Think out loud.<br>The board answers.</p><p class="sub">A chess coach you talk to. It checks your idea with Stockfish and plays it out in front of you.</p></div>
-  <div class="foot" style="z-index:2">Singapore · 28 Nov 2026</div><span class="number" style="z-index:2">01</span>
-</section>
-
-<section class="slide lav" aria-label="The problem">
-  <p class="eyebrow">The problem</p><h2>Learning chess alone is quiet</h2>
-  <div class="two">
-    <div class="card bad"><h3>Engines give numbers</h3><span class="num">+0.3</span><p>Great. Why? Which idea? What should you look for next time? The number doesn't say.</p></div>
-    <div class="card good"><h3>Coaches give reasons</h3><div class="chat">what if I play knight to c3?</div><div class="chat coach">It develops a piece and eyes d5. Watch what happens on the board.</div><p style="margin-top:24px;font-size:32px">But a coach is not there at 2 a.m.</p></div>
+<div id="stage">
+  <svg id="meadow" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div id="flowers" aria-hidden="true"></div>
+  <div class="butterfly" aria-hidden="true">
+    <svg width="48" height="42" viewBox="0 0 30 26"><g class="wings">
+      <ellipse cx="9" cy="9" rx="8" ry="8" fill="#ff7aa8"/><ellipse cx="9" cy="19" rx="5.5" ry="5" fill="#ffb3cc"/>
+      <ellipse cx="21" cy="9" rx="8" ry="8" fill="#ff7aa8"/><ellipse cx="21" cy="19" rx="5.5" ry="5" fill="#ffb3cc"/>
+      <circle cx="8" cy="8" r="2.6" fill="#fff8ec"/><circle cx="22" cy="8" r="2.6" fill="#fff8ec"/></g>
+      <rect x="14" y="4" width="2.4" height="18" rx="1.2" fill="#2b2350"/></svg>
   </div>
-  <div class="foot">What if you could just ask, out loud, and watch it get answered?</div><span class="number">02</span>
-</section>
 
-<section class="slide" aria-label="The moment">
-  <p class="eyebrow">The moment</p><h2>Ask. Check. Watch. Interrupt.</h2>
-  <div class="steps">
-    <div class="step"><b>1</b><p>You ask out loud: “what if I play knight c4?”</p></div>
-    <div class="step"><b>2</b><p>Stockfish, in your browser, analyses it in about 0.7 s.</p></div>
-    <div class="step"><b>3</b><p>The coach plays the line on the board, with arrows and marked squares, while it explains.</p></div>
-    <div class="step"><b>4</b><p>You cut in mid-sentence. It stops, re-checks and pivots.</p></div>
-  </div>
-  <p class="moment-note">No menus. No typing needed. <b>You talk, the board moves.</b></p>
-  <div class="foot">Typing works too: a text box with suggestion chips starts a session without the mic.</div><span class="number">03</span>
-</section>
+  <!-- 1 -->
+  <section class="slide active" id="s1">
+    <div class="card center">
+      <div class="owl speak bob"><div class="ring"></div><svg viewBox="0 0 100 100"><use href="#owl"/></svg></div>
+      <h1>Chess Coach Live</h1>
+      <div class="tag">A chess coach you talk to.</div>
+      <div class="row"><span class="pill gpt">OpenAI Realtime</span><span class="pill">Stockfish</span></div>
+    </div>
+  </section>
 
-<section class="slide dark" aria-label="Famous games">
-  <p class="eyebrow">Real games</p><h2>Study the games people are playing</h2>
-  <div class="split"><div>
-    <h3>Load a game. Step through it.</h3>
-    <p>Say “show me game 3 of the World Championship”. The coach pulls it from Lichess broadcasts and every move is validated.</p>
-    <p class="small">Built-in classics too: the Opera Game, the Immortal Game, Deep Blue vs Kasparov 1997 game 6.<br><br>Study mode teaches the basics first, then goes deeper.</p>
-  </div><img class="shot" src="images/study.png" alt="The Opera Game loaded in study mode with arrows on the board"></div>
-  <div class="foot">“What's happening in chess right now?” uses OpenAI web search.</div><span class="number">04</span>
-</section>
+  <!-- 2 -->
+  <section class="slide" id="s2">
+    <h2 class="ttl head">Engines give numbers.<br>A coach explains.</h2>
+    <div class="left">
+      <div class="card eng"><span class="k">Engine</span><span class="n">+0.3</span></div>
+      <div class="card coach">
+        <div class="owl speak"><div class="ring"></div><svg viewBox="0 0 100 100"><use href="#owl"/></svg></div>
+        <div class="steps">
+          <span class="pill lav">Ask out loud</span>
+          <span class="arrow">&darr;</span>
+          <span class="pill gpt">Plays the line on the board</span>
+          <span class="arrow">&darr;</span>
+          <span class="pill mint">Tells you why</span>
+        </div>
+      </div>
+    </div>
+    <div class="shot"><img src="images/hero.png" alt="Chess Coach Live: the board mid-explanation with arrows and a Stockfish card"></div>
+  </section>
 
-<section class="slide mint" aria-label="How it works">
-  <p class="eyebrow">How it works</p><h2>The browser does the work</h2>
-  <div class="arch">
-    <div class="box b-browser"><h3>Your browser</h3><ul><li>Mic and speaker</li><li>Board (chess.js)</li><li>Stockfish 19 lite, in a Web Worker</li><li>Tool calls run here</li></ul></div>
-    <div class="link">WebRTC audio<i></i></div>
-    <div class="box b-openai"><h3>OpenAI Realtime</h3><ul><li>gpt-realtime-2.1</li><li>All voice in and out</li></ul></div>
-    <div class="box b-server"><h3>Tiny Express server</h3><p>Mints the ephemeral token and proxies lookups. The API key never reaches the browser.</p></div>
-    <div class="link one">token · search · games<i></i></div>
-    <div class="box b-ext"><h3>Outside</h3><ul><li>OpenAI Responses API, web search</li><li>Lichess broadcasts and games</li></ul></div>
-  </div>
-  <div class="foot">The voice model calls browser-side tools: analyze_position, show_line, annotate_board, make_move, load_famous_game, go_to_move and more.</div><span class="number">05</span>
-</section>
+  <!-- 3 -->
+  <section class="slide" id="s3">
+    <h2 class="ttl head">The browser does the work.</h2>
+    <svg class="arrows" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2b2350"/></marker>
+      </defs>
+      <g stroke="#2b2350" stroke-width="7" stroke-linecap="round" fill="none" marker-end="url(#ah)">
+        <path d="M834 420 H1086" marker-start="url(#ah)"/>
+        <path d="M1086 540 H834"/>
+        <path d="M290 640 V682"/>
+        <path d="M444 816 H498"/>
+        <path d="M850 816 C930 816 930 732 1006 732"/>
+        <path d="M850 816 H1006"/>
+        <path d="M850 816 C930 816 930 900 1006 900"/>
+      </g>
+    </svg>
+    <div class="box card browser">
+      <h3 class="dot lav">Browser</h3>
+      <span class="item">Mic</span>
+      <span class="item">Board &middot; chess.js</span>
+      <span class="item">Stockfish 19 &middot; WASM worker</span>
+    </div>
+    <div class="box card openai">
+      <h3 class="dot">OpenAI Realtime</h3>
+      <div class="sub">gpt-realtime-2.1 &middot; calls tools in the page</div>
+      <div class="tools">
+        <span class="chip mv">analyze_position</span><span class="chip mv">show_line</span>
+        <span class="chip mv">annotate_board</span><span class="chip mv">load_famous_game</span>
+        <span class="chip mv">set_theme</span><span class="chip mv">&hellip;</span>
+      </div>
+    </div>
+    <div class="gap-t" style="top:290px"><b>WebRTC</b><span>audio + data channel</span></div>
+    <div class="gap-t" style="top:464px"><span style="font-weight:700;font-size:32px">tool calls</span></div>
 
-<section class="slide dark" aria-label="Honesty and speed">
-  <p class="eyebrow">Honesty and speed</p><h2>It only says what it can back up</h2>
-  <div class="rules">
-    <div class="rule">Evals come from Stockfish.<small>The coach never invents a number.</small></div>
-    <div class="rule">“I played it” means the board confirmed it.<small>Moves are checked by chess.js first.</small></div>
-    <div class="rule">Real-world facts come from research tools.<small>Web search and Lichess, not memory.</small></div>
-    <div class="rule">Latency is on screen, live.<small>OpenAI Realtime, shown next to the coach.</small></div>
-  </div>
-  <div class="big"><div><strong>~0.7 s</strong><span>Stockfish analysis, in the browser</span></div><div><strong>live</strong><span>round-trip latency pill, always visible</span></div><div><strong>0</strong><span>API keys in the browser</span></div></div>
-  <span class="number">06</span>
-</section>
+    <div class="box card low" style="left:112px;width:332px"><h3>ChatGPT Site worker</h3><div class="sub">same origin</div></div>
+    <div class="box card low" style="left:520px;width:330px"><h3>Express backend</h3><div class="sub">small</div></div>
+    <div class="tcard card" style="top:704px;background:#d8f5e5">Ephemeral token<small>key never in the browser</small></div>
+    <div class="tcard card" style="top:784px;background:#fff1de">Web search<small>Responses API</small></div>
+    <div class="tcard card" style="top:864px;background:#eceaff">Lichess<small>broadcasts</small></div>
+  </section>
 
-<section class="slide final lav" aria-label="Try it">
-  <p class="eyebrow">Chess Coach Live</p><h2>Say your move.<br><span>Watch it play.</span></h2><p>Mute with M. Pause with Space. Say “switch to black and white” and the whole board changes.</p>
-  <a class="play-link" href="https://macbook-pro-7.tailca286e.ts.net:10000" target="_blank" rel="noopener">Try it ↗</a>
-  <p class="url">macbook-pro-7.tailca286e.ts.net:10000 · github.com/Collaboration95/chess-coach-live</p>
-  <img class="shot" src="images/mono.png" alt="The same board in black and white">
-  <div class="foot">Built at the AI Voice Hackathon, Singapore. UI style inspired by Prompt Fu.</div><span class="number">07</span>
-</section>
+  <!-- 4 -->
+  <section class="slide" id="s4">
+    <h2 class="ttl head">It talks. The board shows.</h2>
+    <div class="grid">
+      <div class="card fc">
+        <h4 class="dot">What-if analysis</h4><p>Stockfish ~0.7 s, line played on the board</p>
+        <div class="vis"><span class="chip mv"><i>&#9816;</i>c3</span><span class="chip mv"><i>&#9823;&#xFE0E;</i>d5</span><span class="chip mv"><i>&#9817;</i>d4</span></div>
+      </div>
+      <div class="card fc">
+        <h4 class="dot lav">Interrupt anytime</h4><p>Barge-in: it stops and re-checks</p>
+        <div class="vis"><span class="bubble user">wait, why not take?</span></div>
+      </div>
+      <div class="card fc">
+        <h4 class="dot mint">Live &amp; famous games</h4><p>World Championship 2026 from Lichess</p>
+        <div class="vis"><span class="pill lav" style="font-size:26px;padding:12px 22px">Game 3</span><span class="pill" style="font-size:26px;padding:12px 22px">Opera Game</span></div>
+      </div>
+      <div class="card fc">
+        <h4 class="dot pink">Board markers</h4><p>Arrows, squares, labels</p>
+        <div class="vis">
+          <span class="chip sq">e4</span>
+          <svg width="96" height="44" viewBox="0 0 96 44"><path d="M6 22 H62" stroke="#ff8a3d" stroke-width="12" stroke-linecap="round"/><path d="M58 4 L92 22 L58 40 Z" fill="#ff8a3d" stroke="#ff8a3d" stroke-width="4" stroke-linejoin="round"/></svg>
+          <span class="chip sq">f5</span><span class="lbl">center</span>
+        </div>
+      </div>
+      <div class="card fc">
+        <h4 class="dot mint">Honest by design</h4><p>Evals only from Stockfish. Moves checked by chess.js.</p>
+        <div class="vis"><span class="pill mint" style="font-size:26px;padding:12px 22px">Stockfish &#10003;</span><span class="pill lav" style="font-size:26px;padding:12px 22px">chess.js &#10003;</span></div>
+      </div>
+      <div class="card fc">
+        <h4 class="dot">Voice themes</h4><p>meadow &middot; mono &middot; night &middot; wood</p>
+        <div class="vis" style="gap:20px">
+          <span class="sw" style="background:#8fcb93"></span>
+          <span class="sw" style="background:linear-gradient(90deg,#111 50%,#fff 50%)"></span>
+          <span class="sw" style="background:#1d1b5c"></span>
+          <span class="sw" style="background:#c58c50"></span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-</main>
-<nav class="nav" aria-label="Slide navigation"><button id="prev" aria-label="Previous slide">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Next slide">→</button><button id="full" aria-label="Toggle fullscreen">⛶</button></nav>
+  <!-- 5 -->
+  <section class="slide" id="s5">
+    <div class="card center">
+      <div class="owl speak"><div class="ring"></div><svg viewBox="0 0 100 100"><use href="#owl"/></svg></div>
+      <h2>Chess Coach Live</h2>
+      <div class="links">
+        <a class="link" href="https://chess-coach-live.gpyes44.chatgpt.site"><span class="pill gpt">Live</span>chess-coach-live.gpyes44.chatgpt.site</a>
+        <a class="link" href="https://github.com/Collaboration95/chess-coach-live"><span class="pill lav">Repo</span>github.com/Collaboration95/chess-coach-live</a>
+      </div>
+      <div class="built">Built at the AI Voice Hackathon, Singapore</div>
+    </div>
+  </section>
+</div>
+
+<div id="nav"><button id="prev" aria-label="Previous">&lsaquo;</button><span id="pos">1 / 5</span><button id="next" aria-label="Next">&rsaquo;</button></div>
+
 <script>
-const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')];let current=0;
-function fit(){const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,s=Math.min(w/1920,h/1080);stage.style.left=`${w/2}px`;stage.style.top=`${h/2}px`;stage.style.transform=`scale(${s}) translate(-50%,-50%)`;}
-function showSlide(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>{s.classList.toggle('active',n===current);s.setAttribute('aria-hidden',String(n!==current));s.inert=n!==current;});document.getElementById('counter').textContent=`${current+1} / ${slides.length}`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1;history.replaceState(null,'',`#${current+1}`);}
-window.showSlide=showSlide;addEventListener('resize',fit);addEventListener('hashchange',()=>showSlide((parseInt(location.hash.slice(1),10)||1)-1));
-document.getElementById('prev').onclick=()=>showSlide(current-1);document.getElementById('next').onclick=()=>showSlide(current+1);
-async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{}}
-document.getElementById('full').onclick=fullscreen;
-addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();showSlide(current+1);}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();showSlide(current-1);}if(e.key==='Home')showSlide(0);if(e.key==='End')showSlide(slides.length-1);if(e.key.toLowerCase()==='f')fullscreen();});
-let sx;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});addEventListener('touchend',e=>{if(sx===undefined)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)showSlide(current+(dx<0?1:-1));sx=undefined;},{passive:true});
-if(new URLSearchParams(location.search).has('capture'))document.body.classList.add('capture');fit();showSlide((parseInt(location.hash.slice(1),10)||1)-1);
+// ---- meadow (same generator as the app, drawn once on the 1920x1080 stage)
+(function(){
+  function rng(seed){return function(){seed|=0;seed=(seed+0x6d2b79f5)|0;var t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+  var BUSH=['#3f9560','#47a068','#388a58','#4fa86e'],PETAL=['#ff7aa8','#fff8ec','#ff8a3d','#a6a8e8','#ffd23f'];
+  function flower(x,y,s,c){var p='';for(var i=0;i<5;i++){var a=i/5*Math.PI*2;p+='<circle cx="'+(x+Math.cos(a)*s*1.05).toFixed(1)+'" cy="'+(y+Math.sin(a)*s*1.05).toFixed(1)+'" r="'+s+'" fill="'+c+'"/>'}return p+'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(s*.7).toFixed(1)+'" fill="#ffc83d"/>'}
+  var w=1920,h=1080,pad=66,r=rng(7),s='';
+  for(var i=0;i<30;i++){var x=r()*w,y=r()*h,rx=80+r()*180;s+='<ellipse cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" rx="'+rx.toFixed(0)+'" ry="'+(rx*.55).toFixed(0)+'" fill="'+(r()>.5?'#b4e0a6':'#7fc08c')+'" opacity=".28"/>'}
+  for(i=0;i<110;i++){var x=r()*w,y=r()*h,k=6+r()*7;s+='<path d="M'+(x-k)+','+y+' q'+k*.4+','+(-k*1.6)+' '+k*.6+','+(-k*2)+' q'+k*.1+','+k*1.2+' '+k*.4+','+k*2+' M'+x+','+y+' q'+(-k*.1)+','+(-k*2)+' '+k*.3+','+(-k*2.6)+' q0,'+k*1.6+' '+k*.5+','+k*2.6+' M'+(x+k*.6)+','+y+' q'+k*.7+','+(-k*1.2)+' '+k*1.2+','+(-k*1.7)+' q'+(-k*.3)+','+k*1.1+' '+(-k*.2)+','+k*1.7+'" fill="#5a9f6e" opacity=".55"/>'}
+  for(i=0;i<40;i++)s+=flower(r()*w,r()*h,4+r()*3.4,PETAL[Math.floor(r()*PETAL.length)]);
+  function row(d,rad,step,light){var sp=[],x,y;
+    for(x=-10;x<w+20;x+=step){sp.push([x+r()*10,d+r()*8]);sp.push([x+r()*10,h-d-r()*8])}
+    for(y=-10;y<h+20;y+=step){sp.push([d+r()*8,y+r()*10]);sp.push([w-d-r()*8,y+r()*10])}
+    sp.forEach(function(p){var rr=rad*(.85+r()*.35),c=BUSH[Math.floor(r()*BUSH.length)],x=p[0],y=p[1];
+      s+='<circle cx="'+x.toFixed(0)+'" cy="'+(y+4).toFixed(0)+'" r="'+rr.toFixed(0)+'" fill="#2c6b44" opacity=".32"/>';
+      s+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+rr.toFixed(0)+'" fill="'+c+'"/>';
+      s+='<circle cx="'+(x-rr*.25).toFixed(0)+'" cy="'+(y-rr*.3).toFixed(0)+'" r="'+(rr*.5).toFixed(0)+'" fill="#8fdba0" opacity="'+light+'"/>';
+      if(r()<.22)s+=flower(x+(r()-.5)*rr,y+(r()-.5)*rr,4+r()*2.4,PETAL[Math.floor(r()*PETAL.length)])})}
+  row(pad*.15,pad*.62,40,.3);row(pad*.55,pad*.5,34,.38);
+  document.getElementById('meadow').innerHTML=s;
+  var rf=rng(21),spots=[[.012,.32],[.985,.58],[.34,1],[.7,1],[.012,.8],[.66,.015]];
+  document.getElementById('flowers').innerHTML=spots.map(function(a,i){var fx=a[0],fy=a[1],col=PETAL[(i*2)%4],hg=84+rf()*40;
+    var pos=fy===1?'bottom:'+Math.round(pad*.2)+'px;':'top:'+Math.round(fy*h)+'px;';
+    return '<div class="sway" style="left:'+Math.round(fx*w)+'px;'+pos+'animation-delay:'+(-i*.7).toFixed(1)+'s"><svg width="60" height="'+hg.toFixed(0)+'" viewBox="0 0 40 '+(hg/1.5).toFixed(0)+'"><path d="M20 '+(hg/1.5)+' C18 '+(hg/1.5*.6)+' 22 '+(hg/1.5*.4)+' 20 22" stroke="#3f8559" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M20 '+(hg/1.5*.62)+' q-12 -4 -14 -14 q12 0 14 14z" fill="#5aa874"/>'+flower(20,15,7,col)+'</svg></div>'}).join('');
+})();
+
+// ---- deck engine: scale to fit, keys, swipe, fullscreen
+(function(){
+  var stage=document.getElementById('stage'),slides=[].slice.call(document.querySelectorAll('.slide')),pos=document.getElementById('pos'),cur=0,hideT;
+  if(/[?&]shot/.test(location.search))document.body.classList.add('shot');
+  function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')'}
+  function go(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,i){s.classList.toggle('active',i===cur)});pos.textContent=(cur+1)+' / '+slides.length;try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+  function poke(){document.body.classList.add('show');clearTimeout(hideT);hideT=setTimeout(function(){document.body.classList.remove('show')},2200)}
+  function fs(){var d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen()}
+  addEventListener('resize',fit);fit();
+  var m=location.hash.match(/\d+/);go(m?+m[0]-1:0);
+  addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){go(cur+1);e.preventDefault()}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){go(cur-1);e.preventDefault()}
+    else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+    else if(k==='f'||k==='F')fs();else if(/^[1-9]$/.test(k))go(+k-1);poke()});
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));x0=null});
+  document.getElementById('next').onclick=function(){go(cur+1)};document.getElementById('prev').onclick=function(){go(cur-1)};
+  addEventListener('mousemove',poke);
+  document.fonts&&document.fonts.ready.then(function(){document.body.classList.add('ready')});
+})();
 </script>
 </body>
 </html>

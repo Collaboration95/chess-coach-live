@@ -74,7 +74,7 @@ To regenerate the README media with the dev server running: `npm i --no-save pla
 | [`src/ui.ts`](src/ui.ts) | Transcript, reference cards, status, latency, themes |
 | [`src/research.ts`](src/research.ts) | Web research and famous-game lookup calls |
 | [`server.js`](server.js) | Token minting, research and Lichess proxy |
-| [`docs/slides.html`](docs/slides.html) | Seven-slide HTML deck |
+| [`docs/slides.html`](docs/slides.html) | Five-slide HTML deck |
 | [`scripts/capture.mjs`](scripts/capture.mjs) | Scripted scene that records the GIF and screenshots |
 
 **Slide controls:** arrow keys, swipe or the buttons. Press **F** for fullscreen.
