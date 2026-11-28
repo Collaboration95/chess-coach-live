@@ -11,6 +11,7 @@ import { Chess, type Move } from 'chess.js';
 initBoard(document.getElementById('board') as HTMLElement);
 initEngine().catch((e) => ui.toast('Engine failed: ' + e.message));
 
+let pendingReaction = false;
 let live: Awaited<ReturnType<typeof connect>> | null = null;
 
 const INSTRUCTIONS = `You are Coach, a warm, upbeat chess coach talking out loud with a learner. Speak English, short and friendly, like a real coach at the board. Two to four sentences per turn unless the learner asks for depth.
@@ -242,6 +243,7 @@ function flushBoardActions(): void {
   (window as any).__boardActions = ((window as any).__boardActions ?? []).concat(text);
   // react only if the coach is idle; if it is speaking/thinking the item just joins the context (no interrupt)
   if (ui.getStatus() === 'listening') live.send({ type: 'response.create' });
+  else pendingReaction = true; // react once the coach finishes its current turn
 }
 
 onUserMove((san, _fen, mv) => {
@@ -290,7 +292,10 @@ ui.onStart(async ({ text }) => {
         if (role === 'user') ui.dismissHint();
         ui.upsertBubble(id, role, text, final);
       },
-      onState: (s) => ui.setStatus(s),
+      onState: (s) => {
+        ui.setStatus(s);
+        if (s === 'listening' && pendingReaction) { pendingReaction = false; setTimeout(() => live?.send({ type: 'response.create' }), 250); }
+      },
       onLatency: (ms) => ui.setLatency(ms),
       onError: (m) => ui.toast(m),
       onToolCall: (name, args) => console.log('[tool]', name, args),
