@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "concurrently -k \"node --env-file-if-exists=../../.env --env-file-if-exists=.env server.js\" \"vite --port 5103 --strictPort\"",
     "build": "vite build",
-    "server": "node --env-file-if-exists=../../.env --env-file-if-exists=.env server.js"
+    "server": "node --env-file-if-exists=../../.env --env-file-if-exists=.env server.js",
+    "build:site": "VITE_TOKEN_URL=https://macbook-pro-7.tailca286e.ts.net:10000/token VITE_API_BASE=https://macbook-pro-7.tailca286e.ts.net:10000 vite build"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

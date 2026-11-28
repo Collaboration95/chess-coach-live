@@ -6,9 +6,9 @@
 
 Ask “what if I play knight c4?” out loud. **Stockfish checks it in the browser in about 0.7 seconds.** The coach plays the line on the board with arrows and marked squares while it explains the idea. Interrupt it mid-sentence and it pivots.
 
-[**Try it ↗**](https://macbook-pro-7.tailca286e.ts.net:10000) · [**Slides ↗**](https://collaboration95.github.io/chess-coach-live/slides.html) · [**Repo ↗**](https://github.com/Collaboration95/chess-coach-live)
+[**Try it ↗**](https://chess-coach-live.gpyes44.chatgpt.site) · [Backend](https://macbook-pro-7.tailca286e.ts.net:10000) · [**Slides ↗**](https://collaboration95.github.io/chess-coach-live/slides.html) · [**Repo ↗**](https://github.com/Collaboration95/chess-coach-live)
 
-*The live demo runs from a laptop and may be offline after the event. Run it locally below.*
+*The live demo uses a laptop-hosted backend that may go offline after the event. Run it locally below.*
 
 ## How to use
 
