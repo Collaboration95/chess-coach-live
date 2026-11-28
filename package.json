@@ -1,0 +1,20 @@
+{
+  "name": "chess-coach-live",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"node --env-file=../../.env server.js\" \"vite --port 5103 --strictPort\"",
+    "build": "vite build",
+    "server": "node --env-file=../../.env server.js"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "express": "^5.3.0",
+    "stockfish": "^19.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}

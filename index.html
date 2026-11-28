@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Coach Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Titan+One&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("cc-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="pre">
+<div id="moon" aria-hidden="true"></div>
+<svg id="meadow" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+<div id="flowers" aria-hidden="true"></div>
+<div class="butterfly" aria-hidden="true">
+  <svg width="30" height="26" viewBox="0 0 30 26">
+    <g class="wings">
+      <ellipse cx="9" cy="9" rx="8" ry="8" fill="#ff7aa8"/><ellipse cx="9" cy="19" rx="5.5" ry="5" fill="#ffb3cc"/>
+      <ellipse cx="21" cy="9" rx="8" ry="8" fill="#ff7aa8"/><ellipse cx="21" cy="19" rx="5.5" ry="5" fill="#ffb3cc"/>
+      <circle cx="8" cy="8" r="2.6" fill="#fff8ec"/><circle cx="22" cy="8" r="2.6" fill="#fff8ec"/>
+    </g>
+    <rect x="14" y="4" width="2.4" height="18" rx="1.2" fill="#2b2350"/>
+  </svg>
+</div>
+
+<main id="app">
+  <section id="stage">
+    <div class="frame"><div id="board"></div></div>
+  </section>
+
+  <aside id="panel">
+    <div class="card" id="coach" data-status="idle">
+      <div class="hdr-actions">
+        <button id="mute" class="pause-btn mute-btn" type="button" hidden aria-pressed="false" title="Mute / unmute your mic (M)">&#127897;&#65039; Mic</button>
+        <button id="pause" class="pause-btn" type="button" hidden aria-pressed="false" title="Pause / resume (Space)">&#9208; Pause</button>
+      </div>
+      <div class="avatar">
+        <div class="ring"></div>
+        <svg id="owl" viewBox="0 0 100 100" aria-label="Coach owl">
+          <circle cx="50" cy="50" r="50" fill="#e9e7ff"/>
+          <path d="M22 30 L30 12 L42 24 Z M78 30 L70 12 L58 24 Z" fill="#8c8ee0"/>
+          <ellipse cx="50" cy="56" rx="31" ry="33" fill="#a6a8e8"/>
+          <ellipse cx="50" cy="68" rx="19" ry="20" fill="#fff8ec"/>
+          <path d="M40 66 q3 4 6 0 M54 66 q3 4 6 0 M44 76 q3 4 6 0 M50 76 q3 4 6 0" stroke="#d9d2ee" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <g class="eye"><circle cx="37" cy="45" r="13" fill="#fff"/><circle cx="37" cy="45" r="13" fill="none" stroke="#2b2350" stroke-width="3"/><circle cx="39" cy="46" r="6" fill="#2b2350"/><circle cx="41" cy="43.5" r="2" fill="#fff"/></g>
+          <g class="eye"><circle cx="63" cy="45" r="13" fill="#fff"/><circle cx="63" cy="45" r="13" fill="none" stroke="#2b2350" stroke-width="3"/><circle cx="61" cy="46" r="6" fill="#2b2350"/><circle cx="63" cy="43.5" r="2" fill="#fff"/></g>
+          <circle cx="24" cy="58" r="5" fill="#ff7aa8" opacity=".55"/><circle cx="76" cy="58" r="5" fill="#ff7aa8" opacity=".55"/>
+          <g class="beak"><path d="M43 55 L57 55 L50 67 Z" fill="#ff8a3d" stroke="#c4602a" stroke-width="1.5" stroke-linejoin="round"/></g>
+        </svg>
+      </div>
+      <div class="coach-info">
+        <div class="name-row"><h2>Coach</h2><span id="status-text">Idle</span></div>
+        <div class="chips"><span class="pill gpt">OpenAI Realtime</span><span class="pill" id="latency">&mdash; ms</span></div>
+      </div>
+    </div>
+
+    <div class="card refs-card">
+      <h3>On the board</h3>
+      <div id="refs"></div>
+    </div>
+
+    <div class="card chat-card">
+      <h3>Conversation</h3>
+      <div id="transcript">
+        <div class="hint" id="hint" role="note">
+          <button class="hint-x" id="hint-x" type="button" aria-label="Dismiss tip">&times;</button>
+          <b>You can start speaking &mdash; try:</b>
+          <ul id="hint-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card composer" id="composer">
+      <div class="qchips" id="qchips"></div>
+      <form class="send-row" id="askform" autocomplete="off">
+        <input id="ask" type="text" placeholder="Ask the coach&hellip;" maxlength="400" enterkeyhint="send" aria-label="Ask the coach">
+        <button class="send-btn" id="send" type="submit" aria-label="Send">Send &#10148;</button>
+      </form>
+    </div>
+  </aside>
+</main>
+
+<div id="themes" role="group" aria-label="Theme"></div>
+<div id="toasts"></div>
+
+<div id="overlay">
+  <div class="start-card">
+    <div id="ov-owl"></div>
+    <h1>CHESS COACH</h1>
+    <p>Ask out loud: <b>what if I play knight to f3?</b></p>
+    <button id="start" class="big">Start talking &#9654;</button>
+    <p class="alt">&hellip;or <b>type below</b> &#8600;</p>
+    <div class="powered"><span class="pill gpt">OpenAI Realtime</span></div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

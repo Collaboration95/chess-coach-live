@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>live-test</title>
+<style>body{font:14px monospace;background:#111;color:#ddd;padding:16px}button{font:inherit;padding:6px 12px}#log div{margin:2px 0}.u{color:#8cf}.c{color:#fc8}.t{color:#9f9}.e{color:#f66}</style></head>
+<body>
+<button id="go">Connect</button> <button id="stop">Stop</button> <input id="txt" placeholder="type + enter (say)" size="40">
+<p>state: <b id="state">idle</b> | latency: <b id="lat">-</b> ms</p>
+<div id="log"></div>
+<script type="module">
+import { connect } from '/src/live.ts';
+const $ = (id) => document.getElementById(id);
+const log = (cls, t) => { console.log('LOG ' + cls + ' ' + t); const d = document.createElement('div'); d.className = cls; d.textContent = t; $('log').prepend(d); };
+const items = new Map();
+let live;
+const tr = (id, role, text, final) => {
+  let d = items.get(id);
+  if (!d) { d = document.createElement('div'); d.className = role === 'user' ? 'u' : 'c'; items.set(id, d); $('log').prepend(d); }
+  d.textContent = `${role}${final ? '' : ' …'}: ${text}`;
+};
+$('go').onclick = async () => {
+  window.__ev = 1;
+  try {
+    live = await connect({
+      instructions: 'You are a friendly chess coach. Keep replies to one or two short sentences. If asked the time, call get_time.',
+      tools: [{ name: 'get_time', description: 'Get the current local time', parameters: { type: 'object', properties: {}, additionalProperties: false } }],
+      handlers: { get_time: async () => ({ time: new Date().toLocaleTimeString() }) },
+      onTranscript: tr,
+      onState: (s) => { $('state').textContent = s; },
+      onLatency: (ms) => { $('lat').textContent = ms; log('t', 'latency ' + ms + ' ms'); },
+      onError: (m) => log('e', 'ERROR ' + m),
+      onToolCall: (n, a, r) => log('t', `tool ${n}(${JSON.stringify(a)}) -> ${JSON.stringify(r)}`),
+    });
+    window.live = live;
+    log('t', 'connected');
+    if (location.search.includes('auto')) setTimeout(() => live.say('What time is it? Use your tool, then tell me.'), 1500);
+  } catch (e) { log('e', 'connect failed: ' + e.message); }
+};
+if (location.search.includes('auto')) setTimeout(() => $('go').click(), 300);
+$('stop').onclick = () => live?.stop();
+$('txt').onkeydown = (e) => { if (e.key === 'Enter' && live) { live.say(e.target.value); e.target.value = ''; } };
+</script></body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8"><title>engine test</title>
+<body style="font:12px monospace;background:#111;color:#ddd">
+<button id="go">Run</button>
+<pre id="out">loading...</pre>
+<script type="module">
+import { initEngine, analyze, compareMoves } from '/src/engine.ts';
+const out = document.getElementById('out');
+const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const TACTIC = 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4'; // Qxf7#
+const MATED = 'rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3';
+async function run() {
+  const res = {};
+  const t = performance.now();
+  await initEngine(); res.bootMs = Math.round(performance.now() - t);
+  res.start = await analyze(START);
+  res.e4 = await analyze(START, { moveSan: 'e4' });
+  res.tactic = await analyze(TACTIC);
+  res.mated = await analyze(MATED);
+  try { await analyze(START, { moveSan: 'Ke5' }); } catch (e) { res.illegal = String(e.message); }
+  res.uci = (await analyze(START, { moveSan: 'g1f3', movetimeMs: 300 })).moveSan;
+  const p = analyze(START, { movetimeMs: 2000 }).catch((e) => 'superseded: ' + e.message);
+  const q = analyze(START, { movetimeMs: 300 });
+  res.superseded = await p; res.after = (await q).evalText;
+  res.compare = await compareMoves(START, ['e4', 'd4', 'f3']);
+  out.textContent = JSON.stringify(res, null, 1);
+  document.title = 'DONE';
+}
+document.getElementById('go').onclick = run;
+run().catch((e) => { out.textContent = 'ERR ' + e.stack; });
+</script>
