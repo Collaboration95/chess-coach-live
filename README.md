@@ -15,7 +15,7 @@ Ask “what if I play knight c4?” out loud. **Stockfish checks it in the brows
 1. **Press Start, or just type.** The mic starts a voice session. A text box with suggestion chips starts one without it.
 2. **Ask about any move.** “What if I play knight c3?” The coach checks it with Stockfish, then plays the line out on the board.
 3. **Cut in.** Say “wait, why not take?” mid-sentence. It stops, re-checks and answers the new question.
-4. **Load a real game.** The coach pulls it, you step through it. **M** mutes the mic. **Space** pauses.
+4. **Load a real game.** The coach pulls it, you step through it. **M** turns the mic on and off (it starts off). **Space** pauses.
 
 ## Things to say
 
@@ -28,6 +28,8 @@ Ask “what if I play knight c4?” out loud. **Stockfish checks it in the brows
 | “What's happening in chess right now?” | OpenAI web search, then a short answer |
 | “Switch to black and white” | Theme changes live: meadow, mono, night or wood |
 | “Back to my game” | Leaves the preview and restores the board |
+
+The mic starts off. Press **M** (or the mic button) to talk; press it again to stop listening.
 
 | Meadow | Black and white | Study mode |
 | --- | --- | --- |

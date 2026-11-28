@@ -231,13 +231,14 @@ ui.onSend((text) => {
 
 ui.onStart(async ({ text }) => {
   ui.setStatus('connecting');
-  if (text) { ui.setMuted(true); addTyped(text); } // text-start: connect muted, user can unmute any time
+  ui.setMuted(true);
+  if (text) addTyped(text); // text-start: connect muted, user can unmute any time
   try {
     live = await connect({
       instructions: INSTRUCTIONS,
       tools,
       handlers,
-      startMuted: !!text,
+      startMuted: true,
       onTranscript: (id, role, text, final) => {
         if (!text.trim()) return;
         if (role === 'user') ui.dismissHint();

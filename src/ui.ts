@@ -158,7 +158,7 @@ export function setMuted(m: boolean): void {
   isMuted = !!m;
   const b = $('mute');
   b.classList.toggle('on', isMuted);
-  b.innerHTML = isMuted ? '&#128263; Muted' : '&#127897;&#65039; Mic';
+  b.innerHTML = isMuted ? '&#127897;&#65039; Press <kbd>M</kbd> to speak' : '&#128308; Listening &middot; <kbd>M</kbd> to stop';
   b.setAttribute('aria-pressed', String(isMuted));
   $('coach').classList.toggle('muted', isMuted);
 }
@@ -438,7 +438,7 @@ function init(): void {
     tb.appendChild(d);
   }
   setTheme(theme);
-  setMuted(false);
+  setMuted(true);
   setStatus('idle');
   setLatency(null);
 }
