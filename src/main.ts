@@ -6,7 +6,7 @@ import * as ui from './ui';
 import { initEngine, analyze, type Analysis } from './engine';
 import { connect, type ToolDef } from './live';
 import { research, findGame } from './research';
-import { Chess } from 'chess.js';
+import { Chess, type Move } from 'chess.js';
 
 initBoard(document.getElementById('board') as HTMLElement);
 initEngine().catch((e) => ui.toast('Engine failed: ' + e.message));
@@ -29,6 +29,7 @@ HOW TO COACH
 - Don't narrate filler before fast tools (no "let me think"). For web_research or load_famous_game (they take a few seconds), say ONE short line first like "Let me pull that up."
 - To teach an opening, show_line from_start the main moves and name the ideas.
 - Only call make_move when the learner asks to actually play a move on the board.
+- When the learner moves a piece on the board themselves, you get a [board action] message. React in ONE short sentence (name the move naturally, e.g. "Knight to f3, a classic."). Only judge it good or bad after calling analyze_position.
 
 FAMOUS / LIVE GAMES
 - "What's happening in chess right now?" -> web_research.
@@ -203,9 +204,54 @@ const handlers: Record<string, (a: any) => Promise<any>> = {
   },
 };
 
-onUserMove((san) => {
+const PIECE_NAME: Record<string, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+const PIECE_GLYPH: Record<string, [string, string]> = { p: ['♙', '♟'], n: ['♘', '♞'], b: ['♗', '♝'], r: ['♖', '♜'], q: ['♕', '♛'], k: ['♔', '♚'] };
+const SIDE = { w: 'white', b: 'black' } as const;
+
+function actionText(mv: Move): string {
+  const me = SIDE[mv.color], opp = SIDE[mv.color === 'w' ? 'b' : 'w'];
+  let t: string;
+  if (mv.flags.includes('k')) t = `castled kingside (${mv.san})`;
+  else if (mv.flags.includes('q')) t = `castled queenside (${mv.san})`;
+  else {
+    t = `moved my ${me} ${PIECE_NAME[mv.piece]} from ${mv.from} to ${mv.to} (${mv.san})`;
+    if (mv.captured) t += `, capturing the ${opp} ${PIECE_NAME[mv.captured]} on ${mv.flags.includes('e') ? mv.to[0] + mv.from[1] : mv.to}`;
+    if (mv.promotion) t += `, promoting to a ${PIECE_NAME[mv.promotion]}`;
+  }
+  if (mv.san.endsWith('#')) t += ' - that is checkmate';
+  else if (mv.san.endsWith('+')) t += ' - that gives check';
+  return t;
+}
+
+let pendingMoves: Move[] = [];
+let boardDebounce: ReturnType<typeof setTimeout> | undefined;
+let chipN = 0;
+
+function flushBoardActions(): void {
+  boardDebounce = undefined;
+  const moves = pendingMoves;
+  pendingMoves = [];
+  if (!live || !moves.length) return;
+  const fen = getFen();
+  const g = new Chess(fen);
+  const turn = g.turn() === 'w' ? 'White' : 'Black';
+  const status = g.isCheckmate() ? ' Game over: checkmate.' : g.isStalemate() ? ' Game over: stalemate.' : g.isDraw() ? ' Game over: draw.' : ` ${turn} to move now.`;
+  const what = moves.length === 1 ? `I ${actionText(moves[0])}.` : `I made ${moves.length} moves in a row: ${moves.map((m, i) => `${i + 1}) ${actionText(m)}`).join('; ')}.`;
+  const text = `[board action] ${what}${status} Position: ${describe(fen).replace(/ (White|Black) to move\.$/, '')}`;
+  live.send({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text }] } });
+  (window as any).__boardActions = ((window as any).__boardActions ?? []).concat(text);
+  // react only if the coach is idle; if it is speaking/thinking the item just joins the context (no interrupt)
+  if (ui.getStatus() === 'listening') live.send({ type: 'response.create' });
+}
+
+onUserMove((san, _fen, mv) => {
   ui.toast(`You played ${san}`);
-  live?.send({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: `[board] I just played ${san} on the board.` }] } });
+  const glyph = PIECE_GLYPH[mv.piece][mv.color === 'w' ? 0 : 1];
+  ui.upsertBubble(`board-${Date.now()}-${chipN++}`, 'user', /[kq]/.test(mv.flags) && mv.piece === 'k' ? `${glyph} ${mv.san}` : `${glyph} ${mv.from}→${mv.to}`, true);
+  if (!live) return;
+  pendingMoves.push(mv);
+  clearTimeout(boardDebounce);
+  boardDebounce = setTimeout(flushBoardActions, 1200);
 });
 
 ui.onPauseToggle((p) => {

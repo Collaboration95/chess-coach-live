@@ -1,5 +1,6 @@
 // Hand-rolled chess board (DOM + SVG) on top of chess.js. No frameworks.
 import { Chess, type Move } from 'chess.js';
+import { playForMove, play as playSound } from './sound';
 
 type MoveInput = string | { from: string; to: string; promotion?: string };
 type Arrow = { from: string; to: string; color?: string };
@@ -33,7 +34,7 @@ let rbPrev: HTMLButtonElement;
 let rbNext: HTMLButtonElement;
 let pieces: Piece[] = [];
 const sqEls = new Map<string, HTMLElement>();
-let userCb: ((san: string, fen: string) => void) | null = null;
+let userCb: ((san: string, fen: string, mv: Move) => void) | null = null;
 let selected: string | null = null;
 let targets: string[] = [];
 let glow: string[] = [];
@@ -183,6 +184,7 @@ function slide(p: Piece, to: string, instant: boolean): void {
 }
 
 function animateMove(mv: Move, ch: Chess, instant = false): void {
+  playForMove(mv);
   const mover = pieceAt(mv.from);
   if (!mover) { syncPieces(ch); return; }
   // captured piece (en passant captures beside the destination)
@@ -368,7 +370,11 @@ function onUp(ev: PointerEvent): void {
   if (to && to !== d.from && targets.includes(to)) {
     userMove(d.from, to, true);
   } else {
-    d.p.el.style.transform = xform(d.from); // snap back
+    // snap back (the .piece transform transition animates it); dropping on its own square is not an error
+    d.p.el.style.transform = xform(d.from);
+    d.p.el.classList.add('moving');
+    setTimeout(() => d.p.el.classList.remove('moving'), 320);
+    if (to !== d.from) playSound('illegal');
     select(null);
   }
 }
@@ -388,7 +394,7 @@ function userMove(from: string, to: string, dragged: boolean): void {
   paintMarks();
   animateMove(mv, game, dragged);
   paint();
-  userCb?.(mv.san, game.fen());
+  userCb?.(mv.san, game.fen(), mv);
 }
 
 // ---------- public API ----------
@@ -517,7 +523,7 @@ export function annotate(a: { arrows?: Arrow[]; squares?: SquareMark[]; clear?: 
   paintMarks();
 }
 
-export function onUserMove(cb: (san: string, fen: string) => void): void {
+export function onUserMove(cb: (san: string, fen: string, mv: Move) => void): void {
   userCb = cb;
 }
 

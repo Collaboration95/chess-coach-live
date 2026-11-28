@@ -484,7 +484,8 @@ body { background: radial-gradient(circle at 5% 4%, var(--glow) 0, transparent 2
 .piece.w span { color: var(--pw); -webkit-text-stroke-width: .42cqw; filter: drop-shadow(0 .42cqw 0 rgba(43, 35, 80, .32)); }
 .piece.b span { color: var(--pb); -webkit-text-stroke-width: .36cqw; filter: drop-shadow(0 .42cqw 0 rgba(24, 17, 50, .4)) drop-shadow(0 -.12cqw 0 rgba(255, 255, 255, .28)); }
 .piece.moving { z-index: 4; }
-.piece.drag { z-index: 8; transition: none; scale: 1.12; filter: drop-shadow(0 1cqw .6cqw rgba(43, 35, 80, .35)); }
+.piece.drag { z-index: 8; transition: scale .12s ease-out; scale: 1.16; filter: drop-shadow(0 1.4cqw .9cqw rgba(43, 35, 80, .38)); cursor: grabbing; }
+.chessboard { touch-action: none; }
 .piece.captured { opacity: 0; scale: .4; }
 .arrow-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; filter: drop-shadow(0 .05px .08px rgba(43, 35, 80, .28)); }
 .arrow { opacity: .88; stroke: #fff8ec; stroke-width: .035; stroke-linejoin: round; animation: fadein .45s ease-out; }
@@ -559,6 +560,8 @@ body.pre .composer { z-index: 60; }
 /* ---------- theme switcher ---------- */
 #themes { position: fixed; left: 24px; bottom: 7px; z-index: 5; display: flex; align-items: center; gap: 7px; padding: 5px 9px; border-radius: 99px; background: var(--cream); box-shadow: 0 3px 0 var(--lip); }
 .tdot { width: 17px; height: 17px; padding: 0; border-radius: 50%; border: 2px solid var(--outline); cursor: pointer; transition: transform .12s; }
+.sdot { padding: 0 0 0 2px; border: 0; background: none; font-size: 15px; line-height: 17px; cursor: pointer; transition: transform .12s; }
+.sdot:hover { transform: scale(1.18); }
 .tdot:hover { transform: scale(1.18); }
 .tdot[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--orange); }
 .tdot[data-t="meadow"] { background: linear-gradient(135deg, #a5d9a0 50%, #ff8a3d 50%); }

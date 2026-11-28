@@ -1,3 +1,4 @@
+import { isSoundOn, setSoundOn } from './sound';
 // Coach panel, start overlay, toasts and the procedural meadow. No frameworks.
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
@@ -437,6 +438,13 @@ function init(): void {
     d.addEventListener('click', () => setTheme(t));
     tb.appendChild(d);
   }
+  const sb = document.createElement('button');
+  sb.type = 'button';
+  sb.className = 'sdot';
+  const paintSnd = () => { sb.textContent = isSoundOn() ? '🔊' : '🔇'; sb.title = isSoundOn() ? 'Move sounds on' : 'Move sounds off'; sb.setAttribute('aria-label', sb.title); sb.setAttribute('aria-pressed', String(isSoundOn())); };
+  sb.addEventListener('click', () => { setSoundOn(!isSoundOn()); paintSnd(); });
+  paintSnd();
+  tb.appendChild(sb);
   setTheme(theme);
   setMuted(true);
   setStatus('idle');
